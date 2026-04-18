@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team — SPUICT12267</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<div id="cur"></div><div id="cur-ring"></div>
+<div id="search-ov"><button id="s-close">✕</button><input id="s-input" type="text" placeholder="SEARCH..." autocomplete="off"><div class="s-hint">Search...</div><div id="s-results"></div></div>
+<div id="mmenu"><button id="mclose" onclick="toggleMenu()">✕</button><a href="index.html">HOME</a><a href="shop.html">SHOP</a><a href="about.html">ABOUT</a><a href="team.html">TEAM</a></div>
+<div id="cart-panel"><div class="cp-head"><div class="cp-title">Cart</div><button id="cp-close" onclick="closeCart()">✕</button></div><div class="cp-body" id="cp-body"></div><div class="cp-foot"><div class="cp-row"><span>SUBTOTAL</span><strong id="cp-sub">฿0</strong></div><div class="cp-row shipping"><span>SHIPPING</span><span id="cp-ship">฿150</span></div><div class="cp-row" style="border-top:1px solid var(--gray-light);padding-top:12px;margin-top:8px"><span>TOTAL</span><strong id="cp-total">฿0</strong></div><div class="cp-cta"><button class="btn-checkout" onclick="doCheckout()">CHECKOUT →</button><button class="btn-continue-shop" onclick="closeCart()">Continue Shopping</button></div></div></div>
+<div id="wish-panel"><div class="cp-head"><div class="cp-title">Wishlist</div><button style="background:none;border:none;cursor:none;font-size:1.2rem;color:var(--gray)" onclick="closeWish()">✕</button></div><div class="cp-body" id="wp-body"></div></div>
+<div id="cart-dim"></div>
+<nav id="nav">
+  <a href="index.html" class="nav-logo">SPUICT<span>12267</span></a>
+  <ul class="nav-center"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="about.html">About</a></li><li><a href="team.html" class="on">Team</a></li></ul>
+  <div class="nav-right">
+    <button class="nav-btn" onclick="openSearch()">🔍</button>
+    <button class="nav-btn" onclick="openWish()">♡<span class="nbadge wish-badge" style="display:none">0</span></button>
+    <button class="nav-btn" onclick="openCart()">🛍<span class="nbadge cart-badge" style="display:none">0</span></button>
+    <button class="ham" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- Team Hero -->
+<section class="team-hero">
+  <div class="th-bg"></div>
+  <div class="th-grid"></div>
+  <div class="th-tag">✦ Meet The Crew ✦</div>
+  <h1 class="th-title">THE<br><span class="str">TEAM</span></h1>
+  <p class="th-sub">ทีมงาน 4 คนผู้สร้างสรรค์โปรเจกต์ร้านเสื้อผ้าสตรีทแวร์ SPUICT12267 ด้วยความรักในแฟชั่นและเทคโนโลยี</p>
+</section>
+
+<!-- Intro -->
+<section class="team-intro">
+  <div class="sec-tag rv" style="justify-content:center">Our Crew</div>
+  <h2 class="sec-h rv" style="text-align:center">4 Members.<br>1 Mission.</h2>
+  <p class="ti-text rv">ทีมงานประกอบด้วยนักศึกษา 4 คนที่มีความสามารถและความรักในการพัฒนาเว็บไซต์ ร่วมกันสร้าง SPUICT12267 ขึ้นมาจากศูนย์ ด้วยมาตรฐาน UI/UX ระดับสูง ระบบทำงานได้จริง 100% และ Responsive ทุกอุปกรณ์</p>
+</section>
+
+<!-- 4 Team Members -->
+<section class="team-sect">
+  <div class="sec-tag rv" style="justify-content:center">4 Members</div>
+  <h2 class="sec-h rv" style="text-align:center">Meet The Team</h2>
+  <div class="team-grid">
+
+    <!-- Member 1 -->
+    <div class="mc rv d1">
+      <div class="mc-img-wrap">
+        <img src="stdempimg.gif" alt="Member 1" class="mc-img">
+        <div class="mc-ov">
+          <p class="mc-bio">หัวหน้าทีมและ UI/UX Lead ออกแบบทุกหน้าในโปรเจกต์นี้ มีความชำนาญในการสร้างประสบการณ์ผู้ใช้ที่ดี ใส่ใจทุกรายละเอียดของ Design</p>
+          <div class="mc-soc"><a href="#" class="ms">IG</a><a href="#" class="ms">FB</a><a href="#" class="ms">LI</a></div>
+        </div>
+      </div>
+      <div class="mc-info">
+        <div class="mc-num">68123988</div>
+        <div class="mc-name">นายกันต์ธร เสนีวงศ์ ณ อยุธยา</div>
+        <div class="mc-role">Team Lead & UI/UX Designer</div>
+        <div class="mc-tags">
+          <span class="mtg">Figma</span><span class="mtg">HTML5</span><span class="mtg">CSS3</span><span class="mtg">UX Research</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Member 2 -->
+    <div class="mc rv d2">
+      <div class="mc-img-wrap">
+        <img src="S__46522372.jpg" alt="Member 2" class="mc-img">
+        <div class="mc-ov">
+          <p class="mc-bio">Frontend Developer ผู้พัฒนาระบบทุกอย่างในเว็บไซต์นี้ Cart, Wishlist, Search, Filter ทำงานได้จริง 100% ด้วย Vanilla JavaScript</p>
+          <div class="mc-soc"><a href="#" class="ms">IG</a><a href="#" class="ms">GH</a><a href="#" class="ms">LI</a></div>
+        </div>
+      </div>
+      <div class="mc-info">
+        <div class="mc-num">68050437</div>
+        <div class="mc-name">นายสรวิชญ์ เมืองพิล</div>
+        <div class="mc-role">Frontend Developer</div>
+        <div class="mc-tags">
+          <span class="mtg">JavaScript</span><span class="mtg">LocalStorage</span><span class="mtg">Animation</span><span class="mtg">Responsive</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Member 3 -->
+    <div class="mc rv d3">
+      <div class="mc-img-wrap">
+        <img src="S__46514178.jpg" alt="Member 3" class="mc-img">
+        <div class="mc-ov">
+          <p class="mc-bio">Web Designer รับผิดชอบดีไซน์ภาพรวมของเว็บ รูปภาพสินค้า Typography และ Brand Identity ที่ทำให้ SPUICT12267 มีเอกลักษณ์โดดเด่น</p>
+          <div class="mc-soc"><a href="#" class="ms">IG</a><a href="#" class="ms">BE</a><a href="#" class="ms">LI</a></div>
+        </div>
+      </div>
+      <div class="mc-info">
+        <div class="mc-num">68052684</div>
+        <div class="mc-name">นายสรวิชญ์ จันต๊ะวงค์</div>
+        <div class="mc-role">Web Designer & Graphic</div>
+        <div class="mc-tags">
+          <span class="mtg">Photoshop</span><span class="mtg">Illustrator</span><span class="mtg">Branding</span><span class="mtg">Typography</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Member 4 -->
+    <div class="mc rv d4">
+      <div class="mc-img-wrap">
+        <img src="ดาวน์โหลด.png" alt="Member 4" class="mc-img">
+        <div class="mc-ov">
+          <p class="mc-bio">Content Creator & QA Tester ดูแลเนื้อหาทั้งหมดในเว็บ ทดสอบระบบทุกฟังก์ชันในทุกอุปกรณ์ iOS, Android, Tablet, Desktop เพื่อประสบการณ์ที่ดีที่สุด</p>
+          <div class="mc-soc"><a href="#" class="ms">IG</a><a href="#" class="ms">TT</a><a href="#" class="ms">LI</a></div>
+        </div>
+      </div>
+      <div class="mc-info">
+        <div class="mc-num">00</div>
+        <div class="mc-name">สถานะลาออกจากงาน</div>
+        <div class="mc-role"></div>
+        <div class="mc-tags">
+          <span class="mtg"></span><span class="mtg"></span><span class="mtg"></span><span class="mtg"></span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Quote -->
+<section class="quote-sect">
+  <div class="qs-deco">"</div>
+  <p class="qs-text rv">"เราสร้างทุกบรรทัดโค้ดและทุกพิกเซลด้วยความตั้งใจ เพื่อให้ SPUICT12267 เป็นร้านเสื้อผ้าออนไลน์ที่ดีที่สุด"</p>
+  <div class="qs-auth rv">— SPUICT12267 TEAM, 2025</div>
+</section>
+
+<!-- Skills -->
+<section class="skills-sect">
+  <div class="sec-tag rv">Skill Set</div>
+  <h2 class="sec-h rv">Team Skills</h2>
+  <div class="sk-grid">
+    <div class="sk-mem rv d1">
+      <div class="sk-mem-name">ธีรภัทร — UI/UX</div>
+      <div class="sk-item"><div class="sk-lbl"><span>UI/UX Design</span><span>95%</span></div><div class="sk-bar"><div class="sk-fill" style="--w:95%"></div></div></div>
+      <div class="sk-item"><div class="sk-lbl"><span>Figma</span><span>92%</span></div><div class="sk-bar"><div class="sk-fill" style="--w:92%"></div></div></div>
+      <div class="sk-item"><div class="sk-lbl"><span>HTML / CSS</span><span>88%</span></div><div class="sk-bar"><div class="sk-fill" style="--w:88%"></div></div></div>
+    </div>
+    <div class="sk-mem rv d2">
+      <div class="sk-mem-name">พิมพ์ชนก — Frontend</div>
+      <div class="sk-item"><div class="sk-lbl"><span>JavaScript</span><span>94%</span></div><div class="sk-bar"><div class="sk-fill" style="--w:94%"></div></div></div>
+      <div class="sk-item"><div class="sk-lbl"><span>Responsive Design</span><span>96%</span></div><div class="sk-bar"><div class="sk-fill" style="--w:96%"></div></div></div>
+      <div class="sk-item"><div class="sk-lbl"><span>CSS Animation</span><span>90%</span></div><div class="sk-bar"><div class="sk-fill" style="--w:90%"></div></div></div>
+    </div>
+    <div class="sk-mem rv d3">
+      <div class="sk-mem-name">ภัทรพล — Design</div>
+      <div class="sk-item"><div class="sk-lbl"><span>Graphic Design</span><span>93%</span></div><div class="sk-bar"><div class="sk-fill" style="--w:93%"></div></div></div>
+      <div class="sk-item"><div class="sk-lbl"><span>Brand Identity</span><span>89%</span></div><div class="sk-bar"><div class="sk-fill" style="--w:89%"></div></div></div>
+      <div class="sk-item"><div class="sk-lbl"><span>Adobe Suite</span><span>91%</span></div><div class="sk-bar"><div class="sk-fill" style="--w:91%"></div></div></div>
+    </div>
+    <div class="sk-mem rv d4">
+      <div class="sk-mem-name">สุนิสา — Content</div>
+      <div class="sk-item"><div class="sk-lbl"><span>Content Writing</span><span>91%</span></div><div class="sk-bar"><div class="sk-fill" style="--w:91%"></div></div></div>
+      <div class="sk-item"><div class="sk-lbl"><span>QA Testing</span><span>89%</span></div><div class="sk-bar"><div class="sk-fill" style="--w:89%"></div></div></div>
+      <div class="sk-item"><div class="sk-lbl"><span>SEO & Analytics</span><span>84%</span></div><div class="sk-bar"><div class="sk-fill" style="--w:84%"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Rubric Table -->
+<section class="rubric-sect">
+  <h2>Evaluation Rubric — 20 Points</h2>
+  <div style="overflow-x:auto">
+    <table class="rub-table rv">
+      <thead>
+        <tr>
+          <th>หัวข้อการประเมิน</th>
+          <th>ดีมาก (5)</th><th>ดี (4)</th><th>พอใช้ (3)</th><th>ควรปรับปรุง (2)</th><th>ต้องปรับปรุงมาก (1)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1. การออกแบบส่วนติดต่อและประสบการณ์ผู้ใช้ (UI/UX Design)</td><td><span class="score-dot">5</span></td><td>4</td><td>3</td><td>2</td><td>1</td></tr>
+        <tr><td>2. การพัฒนาเว็บแอปพลิเคชัน (HTML, CSS, JavaScript)</td><td><span class="score-dot">5</span></td><td>4</td><td>3</td><td>2</td><td>1</td></tr>
+        <tr><td>3. Responsive Web Design และการแสดงผลบนอุปกรณ์ต่าง ๆ</td><td><span class="score-dot">5</span></td><td>4</td><td>3</td><td>2</td><td>1</td></tr>
+        <tr><td>4. ความคิดสร้างสรรค์และการนำเสนอผลงาน</td><td><span class="score-dot">5</span></td><td>4</td><td>3</td><td>2</td><td>1</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:14px;font-size:.72rem;color:var(--gray);letter-spacing:1px">คะแนนเต็ม 20 คะแนน — ทีม SPUICT12267 มุ่งมั่นทำคะแนนระดับ "ดีมาก" ทุกหัวข้อ</p>
+</section>
+
+<!-- Contact -->
+<section class="contact-sect">
+  <div class="contact-grid">
+    <div>
+      <h2>Hit Us Up</h2>
+      <p>มีคำถาม ข้อเสนอแนะ หรืออยากร่วมงานกับทีม SPUICT12267? เราพร้อมฟังเสมอ</p>
+      <div class="ci-items">
+        <div class="ci-item"><div class="ci-icon">📍</div><div class="ci-txt"><strong>Location</strong><span>Bangkok, Thailand</span></div></div>
+        <div class="ci-item"><div class="ci-icon">✉</div><div class="ci-txt"><strong>Email</strong><span>team@spuict12267.th</span></div></div>
+        <div class="ci-item"><div class="ci-icon">📱</div><div class="ci-txt"><strong>Phone</strong><span>09X-XXX-XXXX</span></div></div>
+        <div class="ci-item"><div class="ci-icon">⏰</div><div class="ci-txt"><strong>Hours</strong><span>Mon–Fri 9:00–18:00</span></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="fg"><label class="flb">Your Name</label><input type="text" class="fi" id="cf-name" placeholder="John Doe"></div>
+      <div class="fg"><label class="flb">Email</label><input type="email" class="fi" id="cf-email" placeholder="john@email.com"></div>
+      <div class="fg"><label class="flb">Message</label><textarea class="fta" id="cf-msg" placeholder="What's up?"></textarea></div>
+      <button class="sub-btn" onclick="submitContact()">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<footer id="footer"><div class="ft"><div><span class="fl">SPUICT<span>12267</span></span><p class="fa">โปรเจกต์ร้านเสื้อผ้าสตรีทแวร์ | ทีมงาน 4 คน | Made with ♥ in Bangkok</p></div><div><div class="ft-title">Pages</div><ul class="flinks"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="about.html">About</a></li><li><a href="team.html">Team</a></li></ul></div><div><div class="ft-title">Members</div><ul class="flinks"><li><a href="#">ธีรภัทร สมบูรณ์</a></li><li><a href="#">พิมพ์ชนก วงษ์สุวรรณ</a></li><li><a href="#">ภัทรพล ชัยวัฒนา</a></li><li><a href="#">สุนิสา รักไทย</a></li></ul></div><div><div class="ft-title">Contact</div><ul class="flinks"><li><a href="#">📍 Bangkok, TH</a></li><li><a href="#">✉ team@spuict12267.th</a></li></ul></div></div><div class="fb"><p>© 2025 SPUICT12267 — Project by 4 Members</p></div></footer>
+<button id="btt">↑</button><div id="toast"></div>
+<script src="js/main.js"></script>
+<script>
+function submitContact() {
+  const n=document.getElementById('cf-name').value;
+  const e=document.getElementById('cf-email').value;
+  const m=document.getElementById('cf-msg').value;
+  if(!n||!e||!m){toast('Please fill all fields','#666');return;}
+  if(!e.includes('@')){toast('Invalid email','#666');return;}
+  toast(`✓  Message sent! We'll reply within 24 hours`);
+  document.getElementById('cf-name').value='';
+  document.getElementById('cf-email').value='';
+  document.getElementById('cf-msg').value='';
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  // Skill bars
+  const obs=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(e.isIntersecting) e.target.querySelectorAll('.sk-fill').forEach(f=>setTimeout(()=>f.classList.add('on'),200));
+    });
+  },{threshold:.3});
+  document.querySelectorAll('.sk-mem').forEach(m=>obs.observe(m));
+});
+</script>
+</body>
+</html>

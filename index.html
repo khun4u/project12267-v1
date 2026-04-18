@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPUICT12267 — Premium Streetwear</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-logo">SPUICT<span>12267</span></div>
+  <div class="ld-sub">Premium Streetwear Collection</div>
+  <div class="ld-line"></div>
+</div>
+
+<!-- CURSOR -->
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- SEARCH OVERLAY -->
+<div id="search-ov">
+  <button id="s-close">✕</button>
+  <input id="s-input" type="text" placeholder="SEARCH PRODUCTS..." autocomplete="off">
+  <div class="s-hint">Type to search brands, styles & more</div>
+  <div id="s-results"></div>
+</div>
+
+<!-- MOBILE MENU -->
+<div id="mmenu">
+  <button id="mclose" onclick="toggleMenu()">✕</button>
+  <a href="index.html">HOME</a>
+  <a href="shop.html">SHOP</a>
+  <a href="about.html">ABOUT</a>
+  <a href="team.html">TEAM</a>
+</div>
+
+<!-- CART PANEL -->
+<div id="cart-panel">
+  <div class="cp-head">
+    <div><div class="cp-title">Shopping Cart</div></div>
+    <button id="cp-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cp-body" id="cp-body"></div>
+  <div class="cp-foot">
+    <div class="cp-row"><span>SUBTOTAL</span><strong id="cp-sub">฿0</strong></div>
+    <div class="cp-row shipping"><span>SHIPPING</span><span id="cp-ship">฿150</span></div>
+    <div class="cp-row" style="border-top:1px solid var(--gray-light);padding-top:12px;margin-top:8px"><span>TOTAL</span><strong id="cp-total">฿0</strong></div>
+    <div class="cp-cta">
+      <button class="btn-checkout" onclick="doCheckout()">CHECKOUT →</button>
+      <button class="btn-continue-shop" onclick="closeCart()">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<!-- WISHLIST PANEL -->
+<div id="wish-panel">
+  <div class="cp-head">
+    <div><div class="cp-title">Wishlist</div></div>
+    <button style="background:none;border:none;cursor:none;font-size:1.2rem;color:var(--gray)" onclick="closeWish()">✕</button>
+  </div>
+  <div class="cp-body" id="wp-body"></div>
+</div>
+
+<div id="cart-dim"></div>
+
+<!-- NAVBAR -->
+<nav id="nav">
+  <a href="index.html" class="nav-logo">SPUICT<span>12267</span></a>
+  <ul class="nav-center">
+    <li><a href="index.html" class="on">Home</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="team.html">Team</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-btn" onclick="openSearch()" title="Search">🔍</button>
+    <button class="nav-btn" onclick="openWish()" title="Wishlist">
+      ♡<span class="nbadge wish-badge" style="display:none">0</span>
+    </button>
+    <button class="nav-btn" onclick="openCart()" title="Cart">
+      🛍<span class="nbadge cart-badge" style="display:none">0</span>
+    </button>
+    <button class="ham" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">New Collection — SS 2025</div>
+    <h1 class="hero-title">
+      WEAR<br>
+      <span class="stroke">YOUR</span><br>
+      <span class="red">SOUL</span>
+    </h1>
+    <p class="hero-sub">เสื้อผ้าแบรนด์เนมสตรีทแวร์ระดับโลก Supreme, Off-White, BAPE, Stussy, Palace และอีกมากมาย คัดสรรเฉพาะของแท้ทุกชิ้น</p>
+    <div class="hero-actions">
+      <a href="shop.html" class="btn-dark">Shop Now →</a>
+      <a href="about.html" class="btn-ghost">Our Story</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hs-item"><strong><span data-n="16" data-s="+">0</span></strong><span>Brands</span></div>
+      <div class="hs-item"><strong><span data-n="500" data-s="+">0</span></strong><span>Products</span></div>
+      <div class="hs-item"><strong><span data-n="50000" data-s="+">0</span></strong><span>Customers</span></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=900&q=85" alt="Hero" class="hero-img">
+    <div class="hero-badge-float">NEW DROP<br>SS25</div>
+    <div class="hero-scroll">Scroll Down</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq">
+  <div class="mq-track">
+    <div class="mq-item">SUPREME <span>✦</span></div>
+    <div class="mq-item">OFF-WHITE <span>✦</span></div>
+    <div class="mq-item">BAPE <span>✦</span></div>
+    <div class="mq-item">STUSSY <span>✦</span></div>
+    <div class="mq-item">PALACE <span>✦</span></div>
+    <div class="mq-item">KITH <span>✦</span></div>
+    <div class="mq-item">ASSC <span>✦</span></div>
+    <div class="mq-item">NEIGHBORHOOD <span>✦</span></div>
+    <div class="mq-item">SPUICT12267 <span>✦</span></div>
+    <div class="mq-item">SUPREME <span>✦</span></div>
+    <div class="mq-item">OFF-WHITE <span>✦</span></div>
+    <div class="mq-item">BAPE <span>✦</span></div>
+    <div class="mq-item">STUSSY <span>✦</span></div>
+    <div class="mq-item">PALACE <span>✦</span></div>
+    <div class="mq-item">KITH <span>✦</span></div>
+    <div class="mq-item">ASSC <span>✦</span></div>
+    <div class="mq-item">NEIGHBORHOOD <span>✦</span></div>
+    <div class="mq-item">SPUICT12267 <span>✦</span></div>
+  </div>
+</div>
+
+<!-- BRANDS STRIP -->
+<div class="brands-strip rv">
+  <div class="brands-list">
+    <span class="brand-name">Supreme</span>
+    <span class="brand-name">Off-White</span>
+    <span class="brand-name">BAPE</span>
+    <span class="brand-name">Stussy</span>
+    <span class="brand-name">Palace</span>
+    <span class="brand-name">Kith</span>
+    <span class="brand-name">ASSC</span>
+    <span class="brand-name">Neighborhood</span>
+  </div>
+</div>
+
+<!-- DROP BANNER -->
+<div class="drop-banner rv">
+  <div class="db-label">Limited Drop</div>
+  <div class="db-text">Summer Sale — Up to 40% Off</div>
+  <div class="db-cd">
+    <div class="db-cd-item"><span class="db-num" id="cd-h">00</span><div class="db-lbl">HRS</div></div>
+    <div class="db-cd-item"><span class="db-num" id="cd-m">00</span><div class="db-lbl">MIN</div></div>
+    <div class="db-cd-item"><span class="db-num" id="cd-s">00</span><div class="db-lbl">SEC</div></div>
+  </div>
+  <a href="shop.html" class="btn-dark" style="font-size:.65rem;padding:11px 24px">Shop Sale</a>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories">
+  <div class="sec-tag rv">Browse By</div>
+  <h2 class="sec-h rv">Categories</h2>
+  <div class="cat-grid">
+    <a href="shop.html?cat=T-Shirts" class="cat-card rv d1">
+      <img src="shopping (1).webp" class="cat-img" alt="T-Shirts">
+      <div class="cat-ov"><div class="cat-name">T-Shirts</div><div class="cat-count">48 Items</div><div class="cat-arrow">→</div></div>
+    </a>
+    <a href="shop.html?cat=Hoodies" class="cat-card rv d2">
+      <img src="shopping.webp" class="cat-img" alt="Hoodies">
+      <div class="cat-ov"><div class="cat-name">Hoodies</div><div class="cat-count">32 Items</div><div class="cat-arrow">→</div></div>
+    </a>
+    <a href="shop.html?cat=Jackets" class="cat-card rv d3">
+      <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500&q=85" class="cat-img" alt="Jackets">
+      <div class="cat-ov"><div class="cat-name">Jackets</div><div class="cat-count">20 Items</div><div class="cat-arrow">→</div></div>
+    </a>
+    <a href="shop.html?cat=Bottoms" class="cat-card rv d4">
+      <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=500&q=85" class="cat-img" alt="Bottoms">
+      <div class="cat-ov"><div class="cat-name">Bottoms</div><div class="cat-count">28 Items</div><div class="cat-arrow">→</div></div>
+    </a>
+    <a href="shop.html?cat=Accessories" class="cat-card rv">
+      <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=500&q=85" class="cat-img" alt="Accessories">
+      <div class="cat-ov"><div class="cat-name">Accessories</div><div class="cat-count">40 Items</div><div class="cat-arrow">→</div></div>
+    </a>
+  </div>
+</section>
+
+<!-- FEATURED -->
+<section class="featured">
+  <div class="feat-header">
+    <div>
+      <div class="sec-tag rv">Hot Right Now</div>
+      <h2 class="sec-h rv">Featured Drops</h2>
+    </div>
+    <div class="feat-tabs rv">
+      <button class="ftab on" onclick="featFilter(this,'all')">ALL</button>
+      <button class="ftab" onclick="featFilter(this,'new')">NEW</button>
+      <button class="ftab" onclick="featFilter(this,'sale')">SALE</button>
+      <button class="ftab" onclick="featFilter(this,'limited')">LIMITED</button>
+    </div>
+    <a href="shop.html" class="see-all rv">View All →</a>
+  </div>
+  <div class="pg" id="featGrid"></div>
+</section>
+
+<!-- EDITORIAL BANNER -->
+<div class="editorial rv">
+  <div class="ed-img-side">
+    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=85" alt="Banner" class="ed-img">
+  </div>
+  <div class="ed-content">
+    <div class="ed-tag">✦ Exclusive Drop ✦</div>
+    <h2 class="ed-title">SUMMER<br><span class="str">ESSENTIALS</span><br>2025</h2>
+    <p class="ed-body">คอลเลคชั่นที่คัดสรรมาเพื่อซัมเมอร์นี้โดยเฉพาะ จาก Supreme, Off-White, BAPE และอีกมากมาย ลดสูงสุด 40% เฉพาะช่วงนี้เท่านั้น</p>
+    <div class="ed-price">Starting from ฿1,800</div>
+    <a href="shop.html" class="btn-dark">Shop The Drop</a>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="sec-tag rv" style="justify-content:center">Reviews</div>
+  <h2 class="sec-h rv" style="text-align:center">What They Say</h2>
+  <div class="test-grid">
+    <div class="tc rv d1">
+      <div class="tc-stars">★★★★★</div>
+      <p class="tc-text">"ซื้อ Supreme Box Logo มาแล้ว ของแท้แน่นอน คุณภาพดีมาก บรรจุภัณฑ์สวยงาม ส่งไวภายใน 2 วัน จะกลับมาซื้ออีกแน่นอน"</p>
+      <div class="tc-author">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=85" class="tc-avatar" alt="">
+        <div><div class="tc-name">ธีรพงศ์ ก.</div><div class="tc-role">Verified Buyer</div></div>
+      </div>
+    </div>
+    <div class="tc rv d2">
+      <div class="tc-stars">★★★★★</div>
+      <p class="tc-text">"BAPE Shark Hoodie ตัวนี้สวยมากค่ะ ลายชัด สีสด ผ้าหนาพอดี มั่นใจ 100% ว่าของแท้จาก SPUICT12267 ไม่ผิดหวังเลย"</p>
+      <div class="tc-author">
+        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=85" class="tc-avatar" alt="">
+        <div><div class="tc-name">พิมพ์ชนก ว.</div><div class="tc-role">Verified Buyer</div></div>
+      </div>
+    </div>
+    <div class="tc rv d3">
+      <div class="tc-stars">★★★★★</div>
+      <p class="tc-text">"Off-White Belt มาแล้ว แท้มากครับ มี tag ครบ กล่องสวยมาก ราคาดีกว่าซื้อต่างประเทศ บริการดีมาก ตอบเร็ว"</p>
+      <div class="tc-author">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&q=85" class="tc-avatar" alt="">
+        <div><div class="tc-name">ภัทรพล ช.</div><div class="tc-role">Verified Buyer</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="nl-inner">
+    <div class="sec-tag">Join the Crew</div>
+    <h2 class="sec-h rv" style="color:white">Get Early Access<br>to New Drops</h2>
+    <p class="rv" style="color:#666;font-size:.85rem;margin-top:10px">รับโค้ดส่วนลด 10% ทันทีเมื่อสมัคร + อัพเดทข่าวสาร Drop ใหม่ก่อนใคร</p>
+    <div class="nl-form rv">
+      <input type="email" class="nl-input" placeholder="your@email.com" id="nl-email">
+      <button class="nl-btn" onclick="subscribeNewsletter(document.getElementById('nl-email'))">JOIN →</button>
+    </div>
+    <div class="nl-note">No spam, only drops. Unsubscribe anytime.</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="ft">
+    <div>
+      <span class="fl">SPUICT<span>12267</span></span>
+      <p class="fa">ร้านเสื้อผ้าแบรนด์เนมสตรีทแวร์ระดับโลก ของแท้ทุกชิ้น คัดสรรจากแหล่งที่เชื่อถือได้ ส่งฟรีสำหรับออเดอร์ ฿2,000+</p>
+      <div class="fs">
+        <a href="#" class="fsb">IG</a><a href="#" class="fsb">FB</a>
+        <a href="#" class="fsb">TT</a><a href="#" class="fsb">YT</a>
+      </div>
+    </div>
+    <div>
+      <div class="ft-title">Shop</div>
+      <ul class="flinks">
+        <li><a href="shop.html">All Products</a></li>
+        <li><a href="shop.html">Supreme</a></li>
+        <li><a href="shop.html">Off-White</a></li>
+        <li><a href="shop.html">BAPE</a></li>
+        <li><a href="shop.html">Sale</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-title">Info</div>
+      <ul class="flinks">
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="#">Authentication</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="team.html">Our Team</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-title">Contact</div>
+      <ul class="flinks">
+        <li><a href="#">📍 Bangkok, TH</a></li>
+        <li><a href="#">📞 02-XXX-XXXX</a></li>
+        <li><a href="#">✉ hello@spuict12267.th</a></li>
+        <li><a href="#">⏰ Mon–Fri 9:00–18:00</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fb">
+    <p>© 2025 SPUICT12267. All Rights Reserved.</p>
+    <div class="pays">
+      <div class="pay">VISA</div><div class="pay">MC</div>
+      <div class="pay">PROMPTPAY</div><div class="pay">SCB</div>
+    </div>
+  </div>
+</footer>
+
+<button id="btt">↑</button>
+<div id="toast"></div>
+
+<script src="js/main.js"></script>
+<script>
+function featFilter(btn, f) {
+  document.querySelectorAll('.ftab').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  let items = PRODUCTS;
+  if (f!=='all') items = PRODUCTS.filter(p=>p.badge===f);
+  items = items.slice(0,8);
+  const g = document.getElementById('featGrid');
+  g.innerHTML = items.map(p=>productCard(p)).join('');
+  // Force show cards immediately (dynamic render bypasses IntersectionObserver)
+  setTimeout(()=>{
+    g.querySelectorAll('.rv,.rl,.rr').forEach(el=>el.classList.add('on'));
+    updateWishIcons();
+  }, 30);
+  // rebind add to cart
+  g.querySelectorAll('.pc-atc').forEach(btn=>btn.addEventListener('click',e=>{
+    e.stopPropagation();
+    const id=parseInt(btn.dataset.id);
+    const prod=PRODUCTS.find(x=>x.id===id);
+    if(prod) addToCart(id,prod.sizes[0],prod.colors[0]);
+  }));
+}
+// countdown
+function tick(){
+  const d = new Date(); d.setDate(d.getDate()+3);
+  const now = Date.now();
+  const diff = d - now;
+  const h=Math.floor(diff/3600000), m=Math.floor((diff%3600000)/60000), s=Math.floor((diff%60000)/1000);
+  document.getElementById('cd-h').textContent=String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent=String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent=String(s).padStart(2,'0');
+}
+setInterval(tick,1000); tick();
+// init featured
+document.addEventListener('DOMContentLoaded',()=>{ featFilter(document.querySelector('.ftab'),'all'); });
+</script>
+</body>
+</html>

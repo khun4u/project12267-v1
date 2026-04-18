@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop — SPUICT12267</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+<div id="cur"></div><div id="cur-ring"></div>
+<div id="search-ov"><button id="s-close">✕</button><input id="s-input" type="text" placeholder="SEARCH..." autocomplete="off"><div class="s-hint">Search brands, products...</div><div id="s-results"></div></div>
+<div id="mmenu"><button id="mclose" onclick="toggleMenu()">✕</button><a href="index.html">HOME</a><a href="shop.html">SHOP</a><a href="about.html">ABOUT</a><a href="team.html">TEAM</a></div>
+<div id="cart-panel"><div class="cp-head"><div class="cp-title">Shopping Cart</div><button id="cp-close" onclick="closeCart()">✕</button></div><div class="cp-body" id="cp-body"></div><div class="cp-foot"><div class="cp-row"><span>SUBTOTAL</span><strong id="cp-sub">฿0</strong></div><div class="cp-row shipping"><span>SHIPPING</span><span id="cp-ship">฿150</span></div><div class="cp-row" style="border-top:1px solid var(--gray-light);padding-top:12px;margin-top:8px"><span>TOTAL</span><strong id="cp-total">฿0</strong></div><div class="cp-cta"><button class="btn-checkout" onclick="doCheckout()">CHECKOUT →</button><button class="btn-continue-shop" onclick="closeCart()">Continue Shopping</button></div></div></div>
+<div id="wish-panel"><div class="cp-head"><div class="cp-title">Wishlist</div><button style="background:none;border:none;cursor:none;font-size:1.2rem;color:var(--gray)" onclick="closeWish()">✕</button></div><div class="cp-body" id="wp-body"></div></div>
+<div id="cart-dim"></div>
+<nav id="nav">
+  <a href="index.html" class="nav-logo">SPUICT<span>12267</span></a>
+  <ul class="nav-center"><li><a href="index.html">Home</a></li><li><a href="shop.html" class="on">Shop</a></li><li><a href="about.html">About</a></li><li><a href="team.html">Team</a></li></ul>
+  <div class="nav-right">
+    <button class="nav-btn" onclick="openSearch()">🔍</button>
+    <button class="nav-btn" onclick="openWish()">♡<span class="nbadge wish-badge" style="display:none">0</span></button>
+    <button class="nav-btn" onclick="openCart()">🛍<span class="nbadge cart-badge" style="display:none">0</span></button>
+    <button class="ham" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="ph shop-ph">
+  <div class="ph-tag">SPUICT12267</div>
+  <h1>SHOP ALL</h1>
+  <div class="bc"><a href="index.html">HOME</a><span class="sep">›</span><span>SHOP</span></div>
+</div>
+
+<!-- Search in shop -->
+<div class="shop-search-bar">
+  <input id="shop-search" type="text" class="shop-search-input" placeholder="🔍  Search Supreme, Off-White, BAPE...">
+</div>
+
+<div class="shop-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-title">FILTER</div>
+    <div class="sb-sect">
+      <div class="sb-sect-title">CATEGORY</div>
+      <button class="cat-btn active" data-cat="all">All Products</button>
+      <button class="cat-btn" data-cat="T-Shirts">T-Shirts</button>
+      <button class="cat-btn" data-cat="Hoodies">Hoodies</button>
+      <button class="cat-btn" data-cat="Jackets">Jackets</button>
+      <button class="cat-btn" data-cat="Bottoms">Bottoms</button>
+      <button class="cat-btn" data-cat="Accessories">Accessories</button>
+      <button class="cat-btn" data-cat="Bags">Bags</button>
+      <button class="cat-btn" data-cat="Shirts">Shirts</button>
+    </div>
+    <div class="sb-sect">
+      <div class="sb-sect-title">BRAND</div>
+      <div class="brand-wrap">
+        <label class="brand-cb"><input type="checkbox" data-brand="Supreme" onchange="filterShop()"><span>Supreme</span></label>
+        <label class="brand-cb"><input type="checkbox" data-brand="Off-White" onchange="filterShop()"><span>Off-White</span></label>
+        <label class="brand-cb"><input type="checkbox" data-brand="BAPE" onchange="filterShop()"><span>BAPE</span></label>
+        <label class="brand-cb"><input type="checkbox" data-brand="Stussy" onchange="filterShop()"><span>Stussy</span></label>
+        <label class="brand-cb"><input type="checkbox" data-brand="Palace" onchange="filterShop()"><span>Palace</span></label>
+        <label class="brand-cb"><input type="checkbox" data-brand="Kith" onchange="filterShop()"><span>Kith</span></label>
+        <label class="brand-cb"><input type="checkbox" data-brand="ASSC" onchange="filterShop()"><span>ASSC</span></label>
+        <label class="brand-cb"><input type="checkbox" data-brand="Neighborhood" onchange="filterShop()"><span>Neighborhood</span></label>
+      </div>
+    </div>
+    <div class="sb-sect">
+      <div class="sb-sect-title">SIZE</div>
+      <div class="sz-wrap">
+        <button class="sz-btn active" data-sz="all">All</button>
+        <button class="sz-btn" data-sz="XS">XS</button>
+        <button class="sz-btn" data-sz="S">S</button>
+        <button class="sz-btn" data-sz="M">M</button>
+        <button class="sz-btn" data-sz="L">L</button>
+        <button class="sz-btn" data-sz="XL">XL</button>
+        <button class="sz-btn" data-sz="XXL">XXL</button>
+      </div>
+    </div>
+    <div class="sb-sect">
+      <div class="sb-sect-title">MAX PRICE</div>
+      <div class="pr-wrap">
+        <input type="range" id="pr-range" class="pr-range-input" min="0" max="15000" value="15000" step="500">
+        <div class="pr-labels"><span>฿0</span><span id="pr-val">฿15,000</span></div>
+      </div>
+    </div>
+    <button class="sb-clear" onclick="clearFilters()">CLEAR ALL</button>
+  </aside>
+
+  <div class="prod-area">
+    <div class="p-toolbar">
+      <div class="p-res">Showing <strong id="resultCount">0</strong> products</div>
+      <div class="sort-row">
+        <span class="sort-lbl">Sort:</span>
+        <select id="sort-sel" class="sort-sel">
+          <option value="">Featured</option>
+          <option value="pl">Price: Low → High</option>
+          <option value="ph">Price: High → Low</option>
+          <option value="top">Top Rated</option>
+          <option value="newest">Newest First</option>
+        </select>
+      </div>
+    </div>
+    <div id="shopGrid"></div>
+    <div class="pag">
+      <button class="pag-btn on">1</button>
+      <button class="pag-btn">2</button>
+      <button class="pag-btn">3</button>
+      <button class="pag-btn">→</button>
+    </div>
+  </div>
+</div>
+
+<div class="mq"><div class="mq-track"><div class="mq-item">SUPREME <span>✦</span></div><div class="mq-item">OFF-WHITE <span>✦</span></div><div class="mq-item">BAPE <span>✦</span></div><div class="mq-item">STUSSY <span>✦</span></div><div class="mq-item">PALACE <span>✦</span></div><div class="mq-item">KITH <span>✦</span></div><div class="mq-item">SUPREME <span>✦</span></div><div class="mq-item">OFF-WHITE <span>✦</span></div><div class="mq-item">BAPE <span>✦</span></div><div class="mq-item">STUSSY <span>✦</span></div><div class="mq-item">PALACE <span>✦</span></div><div class="mq-item">KITH <span>✦</span></div></div></div>
+
+<footer id="footer"><div class="ft"><div><span class="fl">SPUICT<span>12267</span></span><p class="fa">ร้านเสื้อผ้าแบรนด์เนมสตรีทแวร์ระดับโลก ของแท้ทุกชิ้น</p></div><div><div class="ft-title">Shop</div><ul class="flinks"><li><a href="shop.html">All</a></li><li><a href="#">Supreme</a></li><li><a href="#">BAPE</a></li></ul></div><div><div class="ft-title">Info</div><ul class="flinks"><li><a href="about.html">About</a></li><li><a href="#">Shipping</a></li></ul></div><div><div class="ft-title">Contact</div><ul class="flinks"><li><a href="#">📍 Bangkok</a></li><li><a href="#">✉ hello@spuict12267.th</a></li></ul></div></div><div class="fb"><p>© 2025 SPUICT12267.</p><div class="pays"><div class="pay">VISA</div><div class="pay">MC</div><div class="pay">PROMPTPAY</div></div></div></footer>
+<button id="btt">↑</button><div id="toast"></div>
+<script src="js/main.js"></script>
+<script>
+// Brand checkbox fix
+document.querySelectorAll('.brand-cb input').forEach(cb=>{
+  cb.addEventListener('change',()=>{
+    const actives = [...document.querySelectorAll('.brand-cb input:checked')].map(x=>x.dataset.brand);
+    document.querySelectorAll('[data-brand]').forEach(b=>b.classList.toggle('active', actives.includes(b.dataset.brand)));
+    filterShop();
+  });
+});
+</script>
+</body>
+</html>

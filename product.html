@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product — SPUICT12267</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+<div id="cur"></div><div id="cur-ring"></div>
+<div id="search-ov"><button id="s-close">✕</button><input id="s-input" type="text" placeholder="SEARCH..." autocomplete="off"><div class="s-hint">Search...</div><div id="s-results"></div></div>
+<div id="mmenu"><button id="mclose" onclick="toggleMenu()">✕</button><a href="index.html">HOME</a><a href="shop.html">SHOP</a><a href="about.html">ABOUT</a><a href="team.html">TEAM</a></div>
+<div id="cart-panel"><div class="cp-head"><div class="cp-title">Shopping Cart</div><button id="cp-close" onclick="closeCart()">✕</button></div><div class="cp-body" id="cp-body"></div><div class="cp-foot"><div class="cp-row"><span>SUBTOTAL</span><strong id="cp-sub">฿0</strong></div><div class="cp-row shipping"><span>SHIPPING</span><span id="cp-ship">฿150</span></div><div class="cp-row" style="border-top:1px solid var(--gray-light);padding-top:12px;margin-top:8px"><span>TOTAL</span><strong id="cp-total">฿0</strong></div><div class="cp-cta"><button class="btn-checkout" onclick="doCheckout()">CHECKOUT →</button><button class="btn-continue-shop" onclick="closeCart()">Continue Shopping</button></div></div></div>
+<div id="wish-panel"><div class="cp-head"><div class="cp-title">Wishlist</div><button style="background:none;border:none;cursor:none;font-size:1.2rem;color:var(--gray)" onclick="closeWish()">✕</button></div><div class="cp-body" id="wp-body"></div></div>
+<div id="cart-dim"></div>
+<nav id="nav">
+  <a href="index.html" class="nav-logo">SPUICT<span>12267</span></a>
+  <ul class="nav-center"><li><a href="index.html">Home</a></li><li><a href="shop.html" class="on">Shop</a></li><li><a href="about.html">About</a></li><li><a href="team.html">Team</a></li></ul>
+  <div class="nav-right">
+    <button class="nav-btn" onclick="openSearch()">🔍</button>
+    <button class="nav-btn" onclick="openWish()">♡<span class="nbadge wish-badge" style="display:none">0</span></button>
+    <button class="nav-btn" onclick="openCart()">🛍<span class="nbadge cart-badge" style="display:none">0</span></button>
+    <button class="ham" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="ph det-ph" style="padding:100px 56px 32px">
+  <div class="ph-tag">SPUICT12267</div>
+  <h1 id="d-bc-name">Product</h1>
+  <div class="bc"><a href="index.html">HOME</a><span class="sep">›</span><a href="shop.html">SHOP</a><span class="sep">›</span><span id="d-bc-name2">—</span></div>
+</div>
+
+<div id="detail-wrap">
+  <div class="det-imgs">
+    <div class="det-main"><img id="d-img" src="" alt="Product"></div>
+    <div class="det-thumbs">
+      <img id="d-t1" src="" class="d-thumb sel" alt="">
+      <img id="d-t2" src="" class="d-thumb" alt="">
+    </div>
+  </div>
+  <div class="det-info">
+    <div id="d-badge" style="display:none;margin-bottom:12px"></div>
+    <div class="di-brand" id="d-brand"></div>
+    <h1 id="d-name" style="font-family:'Bebas Neue';font-size:clamp(1.8rem,3vw,3rem);letter-spacing:2px;text-transform:uppercase;line-height:1;margin-bottom:12px"></h1>
+    <div class="di-rating"><span id="d-stars">★★★★★</span><span id="d-rating-num" style="font-size:.75rem;font-weight:700;margin-left:4px">5.0</span><span id="d-reviews" style="font-size:.65rem;color:var(--gray);margin-left:6px;letter-spacing:1px">0 reviews</span></div>
+    <div class="di-price">
+      <span id="d-price" style="font-family:'Bebas Neue';font-size:2rem;letter-spacing:2px">฿0</span>
+      <span id="d-old" style="display:none;text-decoration:line-through;color:var(--gray);font-size:1rem"></span>
+      <span id="d-save" style="display:none;background:var(--accent);color:white;font-size:.58rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:4px 10px"></span>
+    </div>
+    <div class="di-divider"></div>
+    <div class="di-label">SELECT SIZE</div>
+    <div id="d-sizes"></div>
+    <div class="di-label">SELECT COLOR</div>
+    <div id="d-colors"></div>
+    <div class="di-label">QUANTITY</div>
+    <div class="di-qty">
+      <button id="d-minus">−</button>
+      <div id="d-qty">1</div>
+      <button id="d-plus">+</button>
+    </div>
+    <div class="di-actions">
+      <button id="d-atc">ADD TO CART</button>
+      <button id="d-wish">♡  SAVE TO WISHLIST</button>
+    </div>
+    <div class="di-meta">
+      <div class="di-meta-row"><span class="lbl">Brand</span><span class="val" id="d-brand2">—</span></div>
+      <div class="di-meta-row"><span class="lbl">Category</span><span class="val" id="d-cat2">—</span></div>
+      <div class="di-meta-row"><span class="lbl">Material</span><span class="val">100% Premium Cotton</span></div>
+      <div class="di-meta-row"><span class="lbl">Authenticity</span><span class="val" style="color:var(--accent)">✓ 100% Authentic</span></div>
+      <div class="di-meta-row"><span class="lbl">Shipping</span><span class="val">Free on ฿2,000+</span></div>
+      <div class="di-meta-row"><span class="lbl">Returns</span><span class="val">30-Day Return Policy</span></div>
+    </div>
+    <div class="di-trust" style="margin-top:24px">
+      <div class="trust-item" data-ico="🔒">Secure Payment</div>
+      <div class="trust-item" data-ico="✓">100% Authentic</div>
+      <div class="trust-item" data-ico="🚀">Fast Delivery</div>
+    </div>
+  </div>
+</div>
+
+<div class="rel-sect">
+  <h2>YOU MAY ALSO LIKE</h2>
+  <div id="rel-grid"></div>
+</div>
+
+<footer id="footer"><div class="ft"><div><span class="fl">SPUICT<span>12267</span></span><p class="fa">ร้านเสื้อผ้าแบรนด์เนมสตรีทแวร์ระดับโลก ของแท้ทุกชิ้น</p></div><div><div class="ft-title">Shop</div><ul class="flinks"><li><a href="shop.html">All</a></li><li><a href="#">Supreme</a></li></ul></div><div><div class="ft-title">Info</div><ul class="flinks"><li><a href="about.html">About</a></li><li><a href="#">Shipping</a></li></ul></div><div><div class="ft-title">Contact</div><ul class="flinks"><li><a href="#">✉ hello@spuict12267.th</a></li></ul></div></div><div class="fb"><p>© 2025 SPUICT12267.</p></div></footer>
+<button id="btt">↑</button><div id="toast"></div>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const p = PRODUCTS.find(x=>x.id===parseInt(new URLSearchParams(location.search).get('id'))||1)||PRODUCTS[0];
+  document.getElementById('d-brand2').textContent=p.brand;
+  document.getElementById('d-cat2').textContent=p.cat;
+  document.getElementById('d-bc-name2').textContent=p.name;
+});
+</script>
+</body>
+</html>

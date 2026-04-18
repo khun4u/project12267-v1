@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — SPUICT12267</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<div id="cur"></div><div id="cur-ring"></div>
+<div id="search-ov"><button id="s-close">✕</button><input id="s-input" type="text" placeholder="SEARCH..." autocomplete="off"><div class="s-hint">Search...</div><div id="s-results"></div></div>
+<div id="mmenu"><button id="mclose" onclick="toggleMenu()">✕</button><a href="index.html">HOME</a><a href="shop.html">SHOP</a><a href="about.html">ABOUT</a><a href="team.html">TEAM</a></div>
+<div id="cart-panel"><div class="cp-head"><div class="cp-title">Cart</div><button id="cp-close" onclick="closeCart()">✕</button></div><div class="cp-body" id="cp-body"></div><div class="cp-foot"><div class="cp-row"><span>SUBTOTAL</span><strong id="cp-sub">฿0</strong></div><div class="cp-row shipping"><span>SHIPPING</span><span id="cp-ship">฿150</span></div><div class="cp-row" style="border-top:1px solid var(--gray-light);padding-top:12px;margin-top:8px"><span>TOTAL</span><strong id="cp-total">฿0</strong></div><div class="cp-cta"><button class="btn-checkout" onclick="doCheckout()">CHECKOUT →</button><button class="btn-continue-shop" onclick="closeCart()">Continue Shopping</button></div></div></div>
+<div id="wish-panel"><div class="cp-head"><div class="cp-title">Wishlist</div><button style="background:none;border:none;cursor:none;font-size:1.2rem;color:var(--gray)" onclick="closeWish()">✕</button></div><div class="cp-body" id="wp-body"></div></div>
+<div id="cart-dim"></div>
+<nav id="nav">
+  <a href="index.html" class="nav-logo">SPUICT<span>12267</span></a>
+  <ul class="nav-center"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="about.html" class="on">About</a></li><li><a href="team.html">Team</a></li></ul>
+  <div class="nav-right">
+    <button class="nav-btn" onclick="openSearch()">🔍</button>
+    <button class="nav-btn" onclick="openWish()">♡<span class="nbadge wish-badge" style="display:none">0</span></button>
+    <button class="nav-btn" onclick="openCart()">🛍<span class="nbadge cart-badge" style="display:none">0</span></button>
+    <button class="ham" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="ph about-ph">
+  <div class="ph-tag">Est. 2020</div>
+  <h1>Our Story</h1>
+  <div class="bc"><a href="index.html">HOME</a><span class="sep">›</span><span>ABOUT</span></div>
+</div>
+
+<!-- Story -->
+<div class="story-grid">
+  <div class="story-img rl">
+    <img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=800&q=85" alt="Story">
+    <div class="story-yr">2020</div>
+  </div>
+  <div class="story-content rr">
+    <div class="sec-tag">Who We Are</div>
+    <h2 class="sec-h">Born From<br>The Streets</h2>
+    <p class="story-body">SPUICT12267 เกิดขึ้นจากความรักในสตรีทแวร์และความต้องการให้คนไทยได้เข้าถึงแบรนด์ระดับโลกในราคาที่ยุติธรรม ของแท้ทุกชิ้น มีใบรับรองความแท้</p>
+    <p class="story-body">เราคัดสรรสินค้าจาก Supreme, Off-White, BAPE, Stussy, Palace และอีกหลายแบรนด์ดัง มั่นใจในความแท้ 100% ทุกชิ้น</p>
+    <div class="story-feats">
+      <div class="sf"><div class="sf-n">01</div><div class="sf-t"><strong>100% Authentic</strong><p>ของแท้ทุกชิ้น พร้อมใบรับรองความแท้ ไม่มีของปลอมในร้านของเรา</p></div></div>
+      <div class="sf"><div class="sf-n">02</div><div class="sf-t"><strong>Premium Selection</strong><p>คัดสรรเฉพาะ Drop ที่ดีที่สุดจากทุกแบรนด์ เน้นคุณภาพมากกว่าปริมาณ</p></div></div>
+      <div class="sf"><div class="sf-n">03</div><div class="sf-t"><strong>Fast & Safe Shipping</strong><p>จัดส่งรวดเร็ว บรรจุภัณฑ์ปลอดภัย ฟรีส่งสำหรับออเดอร์ ฿2,000+</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Stats -->
+<div class="stats-row">
+  <div class="stat-block rv"><span class="sn" data-n="50000" data-s="+">0</span><div class="sl">Happy Customers</div></div>
+  <div class="stat-block rv d1"><span class="sn" data-n="500" data-s="+">0</span><div class="sl">Products</div></div>
+  <div class="stat-block rv d2"><span class="sn" data-n="8" data-s="">0</span><div class="sl">Premium Brands</div></div>
+  <div class="stat-block rv d3"><span class="sn" data-n="99" data-s="%">0</span><div class="sl">Satisfaction Rate</div></div>
+</div>
+
+<!-- Values -->
+<section class="values-sect">
+  <div class="sec-tag rv" style="justify-content:center">What We Stand For</div>
+  <h2 class="sec-h rv" style="text-align:center">Our Values</h2>
+  <div class="values-grid">
+    <div class="val-card rv d1"><div class="val-ico">🔐</div><div class="val-title">100% Authentic</div><p class="val-text">ของแท้ทุกชิ้น ไม่มีของเก๊ ไม่มีของปลอม พร้อมใบรับรองและ tag แท้จากแบรนด์</p></div>
+    <div class="val-card rv d2"><div class="val-ico">💎</div><div class="val-title">Premium Quality</div><p class="val-text">เน้นสินค้าคุณภาพสูง ไม่รับสินค้าที่ไม่ผ่านมาตรฐาน ทุกชิ้นตรวจสอบก่อนส่ง</p></div>
+    <div class="val-card rv d3"><div class="val-ico">🌍</div><div class="val-title">Global Brands</div><p class="val-text">รวมแบรนด์ดังระดับโลกกว่า 8 แบรนด์ Supreme, Off-White, BAPE และอีกมากมาย</p></div>
+    <div class="val-card rv d1"><div class="val-ico">🚀</div><div class="val-title">Fast Delivery</div><p class="val-text">ส่งรวดเร็ว ปลอดภัย บรรจุภัณฑ์พรีเมียม ถึงมือคุณภายใน 2-3 วันทำการ</p></div>
+    <div class="val-card rv d2"><div class="val-ico">♻️</div><div class="val-title">Sustainable</div><p class="val-text">ใช้บรรจุภัณฑ์รีไซเคิล ลดขยะพลาสติก มีส่วนร่วมรักษาสิ่งแวดล้อม</p></div>
+    <div class="val-card rv d3"><div class="val-ico">👥</div><div class="val-title">Community</div><p class="val-text">สร้างชุมชนคนรักสตรีทแวร์ไทย แบ่งปันความรู้ เทรนด์ และโปรแรงก่อนใคร</p></div>
+  </div>
+</section>
+
+<!-- Process -->
+<section class="process-sect">
+  <div class="sec-tag rv" style="justify-content:center">How It Works</div>
+  <h2 class="sec-h rv" style="text-align:center">Our Process</h2>
+  <div class="process-steps">
+    <div class="ps rv d1"><div class="ps-n">01</div><div class="ps-title">Source</div><p class="ps-text">คัดสรรสินค้าจากแหล่งผลิตและจำหน่ายที่เชื่อถือได้ ได้รับอนุญาตจากแบรนด์</p><div class="ps-arr">→</div></div>
+    <div class="ps rv d2"><div class="ps-n">02</div><div class="ps-title">Verify</div><p class="ps-text">ตรวจสอบความแท้ทุกชิ้นโดยผู้เชี่ยวชาญ ดูรายละเอียดทุกจุดก่อนรับสินค้า</p><div class="ps-arr">→</div></div>
+    <div class="ps rv d3"><div class="ps-n">03</div><div class="ps-title">Package</div><p class="ps-text">บรรจุภัณฑ์พรีเมียม ปลอดภัย พร้อมใบรับรองและ certificate of authenticity</p><div class="ps-arr">→</div></div>
+    <div class="ps rv d4"><div class="ps-n">04</div><div class="ps-title">Deliver</div><p class="ps-text">จัดส่งรวดเร็ว ติดตามพัสดุได้ realtime ฟรีส่งสำหรับออเดอร์ ฿2,000+</p></div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<div class="gallery-sect rv">
+  <div class="gi"><img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=700&q=85" alt=""><div class="gi-ov"></div></div>
+  <div class="gi"><img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=500&q=85" alt=""><div class="gi-ov"></div></div>
+  <div class="gi"><img src="ดาวน์โหลด.jpg" alt=""><div class="gi-ov"></div></div>
+  <div class="gi"><img src="https://images.unsplash.com/photo-1542219550-37153d387c27?w=500&q=85" alt=""><div class="gi-ov"></div></div>
+  <div class="gi"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500&q=85" alt=""><div class="gi-ov"></div></div>
+</div>
+
+<!-- CTA -->
+<section class="cta-sect">
+  <h2>Ready<br>to Shop?</h2>
+  <p>ดูคอลเลคชั่นล่าสุด Supreme, Off-White, BAPE และแบรนด์ดังอีกมากมาย ของแท้ 100%</p>
+  <a href="shop.html" class="btn-dark rv" style="background:var(--black)">Shop Now →</a>
+</section>
+
+<footer id="footer"><div class="ft"><div><span class="fl">SPUICT<span>12267</span></span><p class="fa">ร้านเสื้อผ้าแบรนด์เนมสตรีทแวร์ระดับโลก ของแท้ทุกชิ้น</p></div><div><div class="ft-title">Shop</div><ul class="flinks"><li><a href="shop.html">All</a></li><li><a href="#">Supreme</a></li><li><a href="#">BAPE</a></li></ul></div><div><div class="ft-title">Info</div><ul class="flinks"><li><a href="about.html">About</a></li><li><a href="#">Authentication</a></li><li><a href="#">Shipping</a></li></ul></div><div><div class="ft-title">Contact</div><ul class="flinks"><li><a href="#">📍 Bangkok, TH</a></li><li><a href="#">✉ hello@spuict12267.th</a></li></ul></div></div><div class="fb"><p>© 2025 SPUICT12267. All Rights Reserved.</p><div class="pays"><div class="pay">VISA</div><div class="pay">MC</div><div class="pay">PROMPTPAY</div></div></div></footer>
+<button id="btt">↑</button><div id="toast"></div>
+<script src="js/main.js"></script>
+</body>
+</html>
